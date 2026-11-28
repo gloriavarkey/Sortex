@@ -1,0 +1,62 @@
+# SORTEX Test Plan
+
+## 1. Objective
+
+Verify the functionality, reliability, and correctness of the SORTEX virtual industrial sorting machine through automated software testing.
+
+## 2. Scope
+
+The planned testing scope includes:
+
+- Machine initialization
+- Machine start, stop, and reset
+- Conveyor speed control
+- Color detection and sorting
+- Production batch management
+- Hardware failure simulation
+- REST API functionality
+- Database operations
+- Web dashboard functionality
+- System performance
+
+## 3. Testing Strategy
+
+| Testing Type | Description |
+|---|---|
+| Unit Testing | Verify individual functions and classes |
+| Integration Testing | Verify communication between components |
+| API Testing | Validate REST API requests and responses |
+| UI Testing | Verify dashboard interactions |
+| End-to-End Testing | Validate complete production workflows |
+| Negative Testing | Verify handling of invalid inputs and failures |
+| Performance Testing | Evaluate response times and system load |
+
+## 4. Test Environment
+
+- Operating system: Windows
+- Programming language: Python 3.13
+- Test framework: Pytest
+- Hardware environment: Software simulation
+- Version control: Git and GitHub
+
+## 5. Planned Acceptance Criteria
+
+- All critical functional tests pass.
+- Core application statement coverage reaches at least 90%.
+- Invalid inputs are handled correctly.
+- No unresolved critical defects remain.
+- Automated test reports are generated.
+- Code quality checks pass.
+
+## 6. Limitations
+
+Physical hardware testing is outside the current project scope. Testing is performed against a software-based simulation.
+
+## 7. Test Deliverables
+
+- Automated test scripts
+- Test case documentation
+- Test execution reports
+- Code coverage reports
+- Defect reports
+- Continuous integration configuration
