@@ -60,3 +60,39 @@ Physical hardware testing is outside the current project scope. Testing is perfo
 - Code coverage reports
 - Defect reports
 - Continuous integration configuration
+
+## Day 2 – Virtual Hardware Testing Plan
+
+### Objective
+
+Verify the functionality and reliability of the virtual color sensor, conveyor, and automatic sorting controller.
+
+### Testing Scope
+
+- Supported and unsupported color detection.
+- Input normalization and validation.
+- Conveyor start, stop, transport, and reset operations.
+- Automatic red and blue cube sorting.
+- Unsupported cube rejection.
+- Machine and conveyor state management.
+- Sorting statistics and counter accuracy.
+- Regression testing of existing functionality.
+
+### Entry Criteria
+
+- Python development environment configured.
+- Required testing dependencies installed.
+- Day 1 baseline tests passing.
+- Virtual hardware components implemented.
+
+### Exit Criteria
+
+- All 32 automated tests pass.
+- No unresolved test failures.
+- Minimum 90% statement coverage.
+- Ruff code quality checks pass.
+- HTML test and coverage reports generated.
+
+### Actual Results
+
+All defined Day 2 testing exit criteria were satisfied. The test suite achieved 32 passing tests and 100% statement coverage.
