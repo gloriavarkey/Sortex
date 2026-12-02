@@ -17,6 +17,19 @@ The framework is designed to demonstrate practical software testing, quality ass
 
 ## Implemented Features
 
+### Production Batch and Machine Control
+
+- Configurable red and blue production targets.
+- Automatic calculation of total production targets.
+- Production batch input validation.
+- Machine speed configuration and boundary validation (0–100%).
+- Start, stop, pause, resume, and reset operations.
+- Machine state management: STOPPED, RUNNING, PAUSED, and COMPLETED.
+- Automatic production batch completion.
+- Prevention of production beyond configured color targets.
+- Real-time calculation of production progress during simulated operations.
+- Prevention of restarting completed production batches.
+
 ### Industrial Simulation
 
 - Virtual color sensor with input validation and normalization.
@@ -63,6 +76,7 @@ The system follows a modular architecture with separate components for hardware 
 | Conveyor | conveyor.py | Virtual cube transportation |
 | Test Framework | tests/ | Automated software verification |
 | Documentation | docs/ | Test plans, test cases, architecture, and defect reports |
+|Production Batch | batch.py	| Production target validation, completion and progress calculation|
 
 ### Sorting Workflow
 
@@ -83,13 +97,16 @@ Sortex/
 │       ├── __init__.py
 │       ├── machine.py
 │       ├── sensors.py
-│       └── conveyor.py
+│       ├── conveyor.py
+│       └── batch.py
 ├── tests/
 │   ├── conftest.py
 │   └── unit/
 │       ├── test_machine.py
 │       ├── test_sensors.py
-│       └── test_conveyor.py
+│       ├── test_conveyor.py
+│       ├── test_batch.py
+│       └── test_machine_control.py
 ├── docs/
 │   ├── architecture.md
 │   ├── test_plan.md
@@ -200,14 +217,15 @@ ruff check .
 
 | Metric | Result |
 |---|---|
-| Total automated tests | 32 |
-| Passed | 32 |
+| Total automated tests | 58 |
+| Passed | 58 |
 | Failed | 0 |
 | Pass rate | 100% |
 | Statement coverage | 100% |
-| Executable statements | 67 |
+| Executable statements | 145 |
 | Missed statements | 0 |
-| Test execution time | 0.35 seconds |
+| Test execution time without coverage | 1.07 seconds |
+| Test execution time with coverage | 0.73 seconds |
 | Ruff checks | Passed |
 
 ### Test Distribution
@@ -217,18 +235,21 @@ ruff check .
 | Sorting Machine | 16 | Passed |
 | Color Sensor | 9 | Passed |
 | Conveyor | 7 | Passed |
-| **Total** | **32** | **Passed** |
+| Production Batch | 9 | Passed |
+| Machine Control | 17 | Passed |
+| **Total** | **58** | **Passed** |
 
 ### Code Coverage by Module
 
 | Module | Statements | Missed | Coverage |
 |---|---:|---:|---:|
-| machine.py | 42 | 0 | 100% |
+| machine.py | 98 | 0 | 100% |
 | sensors.py | 9 | 0 | 100% |
 | conveyor.py | 16 | 0 | 100% |
-| **Total** | **67** | **0** | **100%** |
+| batch.py | 22 | 0 | 100% |
+| **Total** | **145** | **0** | **100%** |
 
-These results represent the current implementation. Full statement coverage does not guarantee the absence of software defects.
+These results represent the Day 3 implementation. Full statement coverage does not guarantee the absence of software defects.
 
 ## Testing Strategy
 
@@ -241,6 +262,9 @@ The framework currently implements the following testing techniques:
 - **Regression Testing:** Ensures new changes do not break existing functionality.
 - **State Transition Testing:** Verifies machine and conveyor state changes.
 - **Component Interaction Testing:** Verifies interactions between the sorting controller, sensor, and conveyor.
+- **Boundary Value Testing:** Verifies minimum, maximum, and invalid machine speed values.
+- **Exception Testing:** Verifies appropriate exception handling for invalid production configurations.
+- **Business Logic Testing:** Validates production targets, progress calculations, and automatic batch completion.
 
 ## Documentation
 
@@ -256,8 +280,8 @@ The project maintains structured technical and testing documentation:
 | Phase | Milestone | Status |
 |---|---|---|
 | Day 1 | Project setup and initial unit testing | Completed |
-| Day 2 | Virtual hardware simulation and automatic sorting | Implemented and tested |
-| Day 3 | Batch configuration and machine control | Planned |
+| Day 2 | Virtual hardware simulation and automatic sorting | Completed |
+| Day 3 | Batch configuration and machine control | Completed |
 
 
 ## Project Targets

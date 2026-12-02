@@ -76,3 +76,59 @@
 - Component interaction testing
 
 Testing was performed using Pytest against the initial virtual sorting machine implementation.
+## Day 3 – Production Batch and Machine Control
+
+| Test ID | Component | Test Scenario | Expected Result | Status |
+|---|---|---|---|---|
+| TC-033 | Batch | Valid production targets | Batch configured | PASS |
+| TC-034 | Batch | Single-color production | Configuration accepted | PASS |
+| TC-035 | Batch | Negative target | ValueError | PASS |
+| TC-036 | Batch | Zero total target | ValueError | PASS |
+| TC-037 | Batch | Invalid target type | TypeError | PASS |
+| TC-038 | Batch | Completed production targets | True | PASS |
+| TC-039 | Batch | Incomplete production targets | False | PASS |
+| TC-040 | Batch | Production progress calculation | 50% | PASS |
+| TC-041 | Batch | Excess production progress | Maximum 100% | PASS |
+| TC-042 | Machine | Configure production batch | Targets configured | PASS |
+| TC-043 | Machine | Configure while running | RuntimeError | PASS |
+| TC-044 | Speed | Set speed to 0 | Accepted | PASS |
+| TC-045 | Speed | Set speed to 50 | Accepted | PASS |
+| TC-046 | Speed | Set speed to 100 | Accepted | PASS |
+| TC-047 | Speed | Set speed to -1 | ValueError | PASS |
+| TC-048 | Speed | Set speed to 101 | ValueError | PASS |
+| TC-049 | Speed | Invalid speed data type | TypeError | PASS |
+| TC-050 | Machine | Pause machine | PAUSED | PASS |
+| TC-051 | Machine | Resume machine | RUNNING | PASS |
+| TC-052 | Machine | Sort while paused | Processing blocked | PASS |
+| TC-053 | Machine | Automatic batch completion | COMPLETED | PASS |
+| TC-054 | Machine | Excess red cube | REJECTED | PASS |
+| TC-055 | Machine | Excess blue cube | REJECTED | PASS |
+| TC-056 | Machine | Production progress | 50% | PASS |
+| TC-057 | Machine | Reset completed batch | Initial state restored | PASS |
+| TC-058 | Machine | Restart completed batch | Restart prevented | PASS |
+
+## Day 3 Test Execution Summary
+
+| Metric | Result |
+|---|---|
+| Existing tests | 32 |
+| New tests | 26 |
+| Total tests | 58 |
+| Passed | 58 |
+| Failed | 0 |
+| Pass rate | 100% |
+| Statement coverage | 100% |
+| Executable statements | 145 |
+| Missed statements | 0 |
+| Execution time with coverage | 0.73 seconds |
+| Ruff checks | Passed |
+
+### Testing Techniques Applied
+
+- Unit testing
+- Parameterized testing
+- Boundary value testing
+- Exception testing
+- State transition testing
+- Business logic testing
+- Regression testing

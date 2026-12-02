@@ -53,3 +53,35 @@ No defects were identified during the executed Day 2 test scenarios.
 Successful test execution and full statement coverage do not guarantee that the application is free from defects. Additional testing will be performed throughout the development lifecycle.
 
 Defects will be recorded as additional functionality and test scenarios are implemented.
+
+## Day 3 – Defect Report
+
+### Test Execution Details
+
+| Item | Result |
+|---|---|
+| Tested components | ProductionBatch, SortingMachine, ColorSensor, Conveyor |
+| Total tests executed | 58 |
+| Passed | 58 |
+| Failed | 0 |
+| Defects identified during executed tests | 0 |
+| Statement coverage | 100% |
+| Ruff checks | Passed |
+
+### Defect Status
+
+No defects were identified during the executed Day 3 automated test scenarios.
+
+### Further Testing Required
+
+- Advanced boundary value testing.
+- Invalid state transition testing.
+- Production configuration preservation after invalid inputs.
+- Hardware failure simulation.
+- Hardware dependency mocking.
+- Integration and performance testing.
+- Branch coverage analysis.
+
+### Conclusion
+
+All executed automated tests passed successfully. However, complete statement coverage does not guarantee that all possible execution paths and exceptional conditions have been tested.

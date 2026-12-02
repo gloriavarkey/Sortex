@@ -96,3 +96,43 @@ Verify the functionality and reliability of the virtual color sensor, conveyor, 
 ### Actual Results
 
 All defined Day 2 testing exit criteria were satisfied. The test suite achieved 32 passing tests and 100% statement coverage.
+
+## Day 3 – Production Batch and Machine Control Test Plan
+
+### Objective
+
+Verify the correctness of production batch configuration, machine control operations, input validation, production progress, and automatic batch completion.
+
+### Testing Scope
+
+- Production target configuration.
+- Valid and invalid production targets.
+- Speed configuration and boundary validation.
+- Machine pause and resume operations.
+- Machine state transitions.
+- Automatic production batch completion.
+- Excess production rejection.
+- Production progress calculation.
+- Reset and restart behavior.
+- Regression testing of existing components.
+
+### Entry Criteria
+
+- Day 2 implementation completed.
+- Existing 32 automated tests passing.
+- ProductionBatch component implemented.
+- Machine control functionality implemented.
+
+### Exit Criteria
+
+- All 58 automated tests pass.
+- No unresolved test failures.
+- Minimum 90% statement coverage.
+- Ruff code quality checks pass.
+- Automated test and coverage reports generated.
+
+### Actual Results
+
+The automated test suite achieved 58 passing tests, zero failures, and 100% statement coverage across 145 executable statements. All Ruff code quality checks passed.
+
+The verified test execution results satisfy the defined test pass, coverage, and code quality criteria.

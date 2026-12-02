@@ -95,3 +95,63 @@ flowchart TD
 ## Planned Extensions
 
 Virtual sensors, conveyor simulation, REST API, database storage, web dashboard, hardware mocking, browser automation, performance testing, and continuous integration.
+
+## Day 3 – Production Batch and Machine Control Architecture
+
+### Production Batch Component
+
+The ProductionBatch class manages production targets, validates batch configurations, calculates production progress, and determines whether production requirements have been satisfied.
+
+The SortingMachine class coordinates the ProductionBatch, ColorSensor, and Conveyor components.
+
+### Updated Component Architecture
+
+```mermaid
+flowchart TD
+    A[Operator Input] --> B[SortingMachine]
+    B --> C[ProductionBatch]
+    B --> D[ColorSensor]
+    B --> E[Conveyor]
+    C --> F[Target Validation]
+    C --> G[Progress Calculation]
+    C --> H[Completion Check]
+    D --> I[Color Detection]
+    E --> J[Cube Transportation]
+    H --> K[Automatic Machine Stop]
+```
+
+### Machine State Transition Diagram
+
+```mermaid
+stateDiagram-v2
+    [*] --> STOPPED
+    STOPPED --> RUNNING: Start
+    RUNNING --> STOPPED: Stop
+    RUNNING --> PAUSED: Pause
+    PAUSED --> RUNNING: Resume or Start
+    PAUSED --> STOPPED: Stop
+    RUNNING --> COMPLETED: Targets reached
+    COMPLETED --> STOPPED: Reset or Configure new batch
+    RUNNING --> STOPPED: Reset
+    PAUSED --> STOPPED: Reset
+```
+
+### Production Rules
+
+- Production targets must be non-negative integers.
+- The combined production target must be greater than zero.
+- Single-color production batches are supported.
+- Speed settings must be integers between 0 and 100.
+- Batch configuration is prohibited while running or paused.
+- Excess cubes are rejected when their color target has been reached.
+- Rejected cubes do not contribute to production progress.
+- Production automatically stops when both targets are satisfied.
+- Completed batches cannot be restarted without resetting or configuring a new batch.
+
+### Current Limitations
+
+- Hardware behavior is simulated using Python objects.
+- Speed configuration does not yet affect transportation timing.
+- A speed setting of zero does not automatically pause the machine.
+- Physical sensor failures and hardware communication errors are not yet simulated.
+- REST API, database integration, and web dashboard functionality remain planned.
