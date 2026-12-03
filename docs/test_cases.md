@@ -132,3 +132,47 @@ Testing was performed using Pytest against the initial virtual sorting machine i
 - State transition testing
 - Business logic testing
 - Regression testing
+
+## Day 4 – Advanced Unit Testing and Branch Coverage
+
+| Test ID | Component | Test Scenario | Expected Result | Status |
+|---|---|---|---|---|
+| TC-059 | Batch | Boolean red target | TypeError; configuration preserved | PASS |
+| TC-060 | Batch | Boolean blue target | TypeError; configuration preserved | PASS |
+| TC-061 | Batch | Floating-point target | TypeError; configuration preserved | PASS |
+| TC-062 | Batch | None as target | TypeError; configuration preserved | PASS |
+| TC-063 | Batch | Negative blue target | ValueError; configuration preserved | PASS |
+| TC-064 | Speed | Boolean True | TypeError; speed preserved | PASS |
+| TC-065 | Speed | Boolean False | TypeError; speed preserved | PASS |
+| TC-066 | Speed | Floating-point speed | TypeError; speed preserved | PASS |
+| TC-067 | Speed | None as speed | TypeError; speed preserved | PASS |
+| TC-068 | Machine | Pause stopped machine | Remains STOPPED | PASS |
+| TC-069 | Machine | Resume stopped machine | Remains STOPPED | PASS |
+| TC-070 | Machine | Resume running machine | Remains RUNNING | PASS |
+| TC-071 | Machine | Pause already paused machine | Remains PAUSED | PASS |
+| TC-072 | Machine | Stop paused machine | STOPPED | PASS |
+| TC-073 | Batch | Configure while paused | RuntimeError | PASS |
+| TC-074 | Machine | Pause during production | Counters preserved | PASS |
+| TC-075 | Machine | Stop during production | Counters preserved | PASS |
+| TC-076 | Machine | Resume existing production | Production continues | PASS |
+| TC-077 | Batch | Invalid configuration after sorting | Existing counters preserved | PASS |
+| TC-078 | Batch | Configure valid new batch | Previous counters cleared | PASS |
+| TC-079 | Machine | Process cube after completion | Processing prevented | PASS |
+| TC-080 | Machine | Independent machine instances | No shared production state | PASS |
+
+### Day 4 Test Execution Summary
+
+| Metric | Result |
+|---|---|
+| Existing tests | 58 |
+| New tests | 22 |
+| Total tests | 80 |
+| Passed | 80 |
+| Failed | 0 |
+| Statement coverage | 100% |
+| Branch coverage | 100% |
+| Executable statements | 145 |
+| Covered branches | 48 |
+| Execution time with coverage | 0.90 seconds |
+| Ruff checks | Passed |
+

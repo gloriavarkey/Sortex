@@ -85,3 +85,36 @@ No defects were identified during the executed Day 3 automated test scenarios.
 ### Conclusion
 
 All executed automated tests passed successfully. However, complete statement coverage does not guarantee that all possible execution paths and exceptional conditions have been tested.
+
+## Day 4 – Defect Report
+
+### Test Execution Results
+
+| Metric | Result |
+|---|---|
+| Total tests executed | 80 |
+| Passed | 80 |
+| Failed | 0 |
+| Defects identified during executed tests | 0 |
+| Statement coverage | 100% |
+| Branch coverage | 100% |
+| Ruff checks | Passed |
+
+### Defect Status
+
+No defects were identified during the executed Day 4 automated test scenarios.
+
+Advanced testing verified that invalid inputs and invalid machine operations do not corrupt existing production configurations or counters.
+
+### Further Testing Required
+
+- Hardware dependency mocking.
+- Sensor communication exceptions.
+- Conveyor transportation failures.
+- Hardware interaction verification.
+- Failure recovery behavior.
+- Integration and performance testing.
+
+### Conclusion
+
+All executed automated tests passed successfully. Complete statement and branch coverage was achieved for the current source code. Additional testing is required to evaluate hardware failure scenarios and future system integrations.

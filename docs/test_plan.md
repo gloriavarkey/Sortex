@@ -136,3 +136,49 @@ Verify the correctness of production batch configuration, machine control operat
 The automated test suite achieved 58 passing tests, zero failures, and 100% statement coverage across 145 executable statements. All Ruff code quality checks passed.
 
 The verified test execution results satisfy the defined test pass, coverage, and code quality criteria.
+
+## Day 4 – Advanced Unit Testing Test Plan
+
+### Objective
+
+Improve the reliability of the SORTEX automated testing framework through advanced fixtures, negative testing, state transition verification, data preservation testing, and branch coverage analysis.
+
+### Testing Scope
+
+- Fixture dependency chaining.
+- Invalid production target combinations.
+- Invalid speed data types.
+- Invalid and repeated machine state transitions.
+- Production counter preservation.
+- Configuration preservation.
+- Machine instance isolation.
+- Processing restrictions after batch completion.
+- Statement and branch coverage analysis.
+- Regression testing.
+
+### Entry Criteria
+
+- Day 3 implementation completed.
+- Existing 58 automated tests passing.
+- Production batch and machine control functionality available.
+
+### Exit Criteria
+
+- All 80 automated tests pass.
+- No unresolved test failures.
+- Minimum 90% statement and branch coverage.
+- Ruff code quality checks pass.
+- HTML test and coverage reports generated.
+
+### Actual Results
+
+All 80 automated tests passed successfully, including 22 newly implemented advanced unit tests.
+
+The testing framework achieved 100% statement coverage and 100% branch coverage across 145 executable statements and 48 branches.
+
+All Ruff checks passed, and HTML test and coverage reports were successfully generated.
+
+### Final Status
+
+All defined Day 4 testing exit criteria have been satisfied.
+

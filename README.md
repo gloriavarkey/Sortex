@@ -102,6 +102,7 @@ Sortex/
 ├── tests/
 │   ├── conftest.py
 │   └── unit/
+        ├── test_advanced_machine.py
 │       ├── test_machine.py
 │       ├── test_sensors.py
 │       ├── test_conveyor.py
@@ -217,15 +218,18 @@ ruff check .
 
 | Metric | Result |
 |---|---|
-| Total automated tests | 58 |
-| Passed | 58 |
+| Total automated tests | 80 |
+| Passed | 80 |
 | Failed | 0 |
 | Pass rate | 100% |
 | Statement coverage | 100% |
+| Branch coverage | 100% |
 | Executable statements | 145 |
+| Covered branches | 48 |
 | Missed statements | 0 |
-| Test execution time without coverage | 1.07 seconds |
-| Test execution time with coverage | 0.73 seconds |
+| Partially covered branches | 0 |
+| Test execution time | 0.58 seconds |
+| Execution time with coverage | 0.90 seconds |
 | Ruff checks | Passed |
 
 ### Test Distribution
@@ -237,19 +241,20 @@ ruff check .
 | Conveyor | 7 | Passed |
 | Production Batch | 9 | Passed |
 | Machine Control | 17 | Passed |
-| **Total** | **58** | **Passed** |
+| Advanced Machine Testing | 22 | Passed |
+| **Total** | **80** | **Passed** |
 
 ### Code Coverage by Module
 
-| Module | Statements | Missed | Coverage |
+| Module | Statements | Branches | Coverage |
 |---|---:|---:|---:|
-| machine.py | 98 | 0 | 100% |
-| sensors.py | 9 | 0 | 100% |
-| conveyor.py | 16 | 0 | 100% |
-| batch.py | 22 | 0 | 100% |
-| **Total** | **145** | **0** | **100%** |
+| machine.py | 98 | 36 | 100% |
+| sensors.py | 9 | 4 | 100% |
+| conveyor.py | 16 | 2 | 100% |
+| batch.py | 22 | 6 | 100% |
+| **Total** | **145** | **48** | **100%** |
 
-These results represent the Day 3 implementation. Full statement coverage does not guarantee the absence of software defects.
+Complete statement and branch coverage has been achieved for the current implementation. These metrics do not guarantee that all possible input combinations or failure scenarios have been tested.
 
 ## Testing Strategy
 
@@ -265,6 +270,16 @@ The framework currently implements the following testing techniques:
 - **Boundary Value Testing:** Verifies minimum, maximum, and invalid machine speed values.
 - **Exception Testing:** Verifies appropriate exception handling for invalid production configurations.
 - **Business Logic Testing:** Validates production targets, progress calculations, and automatic batch completion.
+
+### Advanced Unit Testing
+
+- Reusable Pytest fixtures with dependency chaining.
+- Parameterized testing of invalid input combinations.
+- Machine state transition verification.
+- Production configuration and counter preservation testing.
+- Independent machine instance testing.
+- Statement and branch coverage analysis.
+- Regression testing of previously implemented functionality.
 
 ## Documentation
 

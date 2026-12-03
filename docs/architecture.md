@@ -155,3 +155,38 @@ stateDiagram-v2
 - A speed setting of zero does not automatically pause the machine.
 - Physical sensor failures and hardware communication errors are not yet simulated.
 - REST API, database integration, and web dashboard functionality remain planned.
+
+## Day 4 – Advanced Testing Architecture
+
+### Fixture Dependency Architecture
+
+The automated testing framework uses reusable Pytest fixtures to provide independent machine instances in different operational states.
+
+```mermaid
+flowchart TD
+    A[machine fixture] --> B[configured_machine fixture]
+    B --> C[running_machine fixture]
+    C --> D[paused_machine fixture]
+    A --> E[Default Machine Tests]
+    B --> F[Configuration Tests]
+    C --> G[Production Tests]
+    D --> H[State Transition Tests]
+```
+
+### Test Isolation
+
+Each test receives an independent machine instance. Changes to production counters, speed settings, sensor objects, conveyor objects, and batch configurations do not affect other machine instances.
+
+### Data Preservation
+
+Invalid configuration operations are tested to ensure that existing valid production targets, speed settings, and production counters remain unchanged.
+
+### Coverage Analysis
+
+The current automated testing framework covers 145 executable statements and 48 branches across the production source modules.
+
+Both statement and branch coverage have reached 100% for the current implementation.
+
+### Current Limitations
+
+Hardware dependency mocking, communication failure simulation, REST API testing, database integration, and user interface testing remain planned for subsequent development milestones.
