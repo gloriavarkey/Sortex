@@ -182,3 +182,39 @@ All Ruff checks passed, and HTML test and coverage reports were successfully gen
 
 All defined Day 4 testing exit criteria have been satisfied.
 
+## Day 5 – Hardware Mocking Test Plan
+
+### Objective
+
+Verify the behavior of the SORTEX sorting machine under controlled hardware responses, simulated communication failures, and dependency exceptions without physical equipment.
+
+### Testing Scope
+
+- Hardware dependency mocking.
+- Sensor response simulation.
+- Conveyor transportation simulation.
+- Parameterized exception testing.
+- Hardware method interaction verification.
+- Hardware execution order verification.
+- Batch completion using mocked sensor responses.
+- Regression testing.
+
+### Entry Criteria
+
+- Day 4 implementation completed.
+- Existing 80 automated tests passing.
+- Statement and branch coverage baseline established.
+
+### Exit Criteria
+
+- All 26 new hardware mocking tests pass.
+- All 106 regression tests pass.
+- Existing production code coverage is maintained.
+- Ruff checks pass.
+- HTML test and coverage reports are generated.
+- Identified hardware failure limitations are documented.
+
+### Testing Tools
+
+Python, Pytest, unittest.mock, pytest-cov, pytest-html, and Ruff.
+

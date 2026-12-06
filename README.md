@@ -271,6 +271,19 @@ The framework currently implements the following testing techniques:
 - **Exception Testing:** Verifies appropriate exception handling for invalid production configurations.
 - **Business Logic Testing:** Validates production targets, progress calculations, and automatic batch completion.
 
+### Hardware Mocking and Dependency Simulation
+
+- Reusable mock fixtures using Python's unittest.mock library.
+- Controlled virtual sensor responses.
+- Simulated conveyor transportation failures.
+- Parameterized hardware exception testing.
+- Simulation of sensor disconnections and communication timeouts.
+- Verification of hardware method calls, arguments, frequency, and execution order.
+- Production batch completion testing using mocked sensor readings.
+- Verification that stopped and paused machines do not process cubes through hardware dependencies.
+
+Hardware interactions are simulated entirely in Python without requiring physical industrial equipment.
+
 ### Advanced Unit Testing
 
 - Reusable Pytest fixtures with dependency chaining.
@@ -297,7 +310,7 @@ The project maintains structured technical and testing documentation:
 | Day 1 | Project setup and initial unit testing | Completed |
 | Day 2 | Virtual hardware simulation and automatic sorting | Completed |
 | Day 3 | Batch configuration and machine control | Completed |
-
+| Day 4 | Advanced unit testing and branch coverage | Completed |
 
 ## Project Targets
 

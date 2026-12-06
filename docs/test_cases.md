@@ -176,3 +176,33 @@ Testing was performed using Pytest against the initial virtual sorting machine i
 | Execution time with coverage | 0.90 seconds |
 | Ruff checks | Passed |
 
+## Day 5 – Hardware Mocking and Dependency Simulation
+
+| Test ID | Component | Test Scenario | Expected Result |
+|---|---|---|---|
+| TC-081 | Sensor | Mock red detection | Red cube counted |
+| TC-082 | Sensor | Mock blue detection | Blue cube counted |
+| TC-083 | Sensor | Unknown response | Cube rejected |
+| TC-084 | Sensor | None response | Cube rejected |
+| TC-085 | Sensor | Empty response | Cube rejected |
+| TC-086 | Sensor | INVALID response | Cube rejected |
+| TC-087 | Sensor | GREEN response | Cube rejected |
+| TC-088 | Sensor | Numeric response | Cube rejected |
+| TC-089 | Sensor | Sequential readings | Correct production counters |
+| TC-090 | Sensor | Verify call arguments | Correct arguments received |
+| TC-091 | Conveyor | Successful transport | Cube processed |
+| TC-092 | Conveyor | Failed transport | STOPPED returned; no detection |
+| TC-093 | Conveyor | Intermittent failure | Only successful transports counted |
+| TC-094 | Sensor | ConnectionError | Expected exception propagated |
+| TC-095 | Sensor | TimeoutError | Expected exception propagated |
+| TC-096 | Sensor | RuntimeError | Expected exception propagated |
+| TC-097 | Conveyor | ConnectionError | Expected exception propagated |
+| TC-098 | Conveyor | TimeoutError | Expected exception propagated |
+| TC-099 | Conveyor | RuntimeError | Expected exception propagated |
+| TC-100 | Machine | Processing while stopped | No transport or detection calls |
+| TC-101 | Machine | Processing while paused | No transport or detection calls |
+| TC-102 | Conveyor | Machine startup | Start method called once |
+| TC-103 | Conveyor | Machine shutdown | Stop method called once |
+| TC-104 | Conveyor | Machine reset | Reset method called once |
+| TC-105 | Hardware | Execution order | Transport before detection |
+| TC-106 | Batch | Mocked batch completion | COMPLETED status and 100% progress |

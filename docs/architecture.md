@@ -190,3 +190,35 @@ Both statement and branch coverage have reached 100% for the current implementat
 ### Current Limitations
 
 Hardware dependency mocking, communication failure simulation, REST API testing, database integration, and user interface testing remain planned for subsequent development milestones.
+
+## Day 5 – Hardware Mocking Architecture
+
+The SORTEX testing framework uses Python's unittest.mock library to simulate hardware dependency behavior independently of physical equipment.
+
+### Mocking Components
+
+- Mock sensor: provides controlled color detection responses.
+- Mock conveyor transport: simulates successful and unsuccessful transportation.
+- Exception simulation: reproduces connection errors, timeouts, and runtime failures.
+- Interaction verification: validates method calls, arguments, frequency, and execution order.
+
+### Testing Architecture
+
+```mermaid
+flowchart TD
+    A[Pytest Framework] --> B[Reusable Mock Fixtures]
+    B --> C[SortingMachine]
+    C --> D[Mock Sensor]
+    C --> E[Mock Conveyor Transport]
+    D --> F[Controlled Responses and Exceptions]
+    E --> G[Transportation Results and Exceptions]
+    F --> H[Test Assertions]
+    G --> H
+```
+
+### Current Limitations
+
+The existing production implementation propagates hardware exceptions to the caller. A failed conveyor transport returns STOPPED without necessarily transitioning the machine into a stopped state.
+
+Controlled fault states, fault logging, and recovery mechanisms are planned for Day 6.
+

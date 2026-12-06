@@ -118,3 +118,33 @@ Advanced testing verified that invalid inputs and invalid machine operations do 
 ### Conclusion
 
 All executed automated tests passed successfully. Complete statement and branch coverage was achieved for the current source code. Additional testing is required to evaluate hardware failure scenarios and future system integrations.
+
+## Day 5 – Hardware Failure Observations
+
+### BUG-001 – Hardware Exceptions Are Not Handled Internally
+
+| Field | Description |
+|---|---|
+| Component | SortingMachine |
+| Severity | High – proposed |
+| Status | Open |
+| Environment | Python virtual hardware simulation |
+| Trigger | Sensor or conveyor raises a hardware exception |
+| Expected behavior | Controlled fault state and production shutdown |
+| Current behavior | Exception propagates to the caller |
+| Planned resolution | Day 6 – hardware fault handling |
+
+### BUG-002 – Transportation Failure Does Not Change Machine State
+
+| Field | Description |
+|---|---|
+| Component | Conveyor / SortingMachine |
+| Severity | Medium – proposed |
+| Status | Open |
+| Trigger | Conveyor transport returns False |
+| Expected behavior | Consistent machine state following transportation failure |
+| Current behavior | STOPPED is returned without necessarily changing the internal running state |
+| Planned resolution | Day 6 – fault state and recovery |
+
+These observations concern simulated hardware behavior. The proposed expected behaviors and severity classifications will be formalized during the next development milestone.
+
