@@ -1,19 +1,29 @@
 """Core virtual sorting machine for the SORTEX system."""
 
+import logging
+
 from sortex.batch import ProductionBatch
 from sortex.conveyor import Conveyor
 from sortex.sensors import ColorSensor
+
+# Logger for machine events and hardware failures.
+logger = logging.getLogger(__name__)
 
 
 class SortingMachine:
     """Simulates an industrial sorting machine."""
 
     def __init__(self):
-        """Initialize the machine with default settings."""
+        """Initialize machine components and production state."""
 
         self.running = False
         self.paused = False
         self.completed = False
+
+        # Day 6: Hardware fault information.
+        self.faulted = False
+        self.last_error = None
+        self.fault_count = 0
 
         self.speed = 70
 
@@ -24,18 +34,22 @@ class SortingMachine:
         self.sensor = ColorSensor()
         self.conveyor = Conveyor()
 
-        # No production batch is configured initially.
         self.batch = None
 
     def configure_batch(self, red_target, blue_target):
         """Configure a new production batch."""
+
+        if self.faulted:
+            raise RuntimeError(
+                "Recover the machine before configuring a batch."
+            )
 
         if self.running or self.paused:
             raise RuntimeError(
                 "Cannot configure a batch during production."
             )
 
-        # Validate the new batch before changing machine data.
+        # Validate before modifying the current configuration.
         batch = ProductionBatch(red_target, blue_target)
 
         self.batch = batch
@@ -55,47 +69,71 @@ class SortingMachine:
             raise TypeError("Speed must be an integer.")
 
         if not 0 <= speed <= 100:
-            raise ValueError("Speed must be between 0 and 100.")
+            raise ValueError(
+                "Speed must be between 0 and 100."
+            )
 
         self.speed = speed
 
     def start(self):
-        """Start the machine and conveyor."""
+        """Start production unless completed or faulted."""
 
-        # Completed batches cannot be restarted.
-        if self.completed:
+        if self.completed or self.faulted:
+            return
+
+        try:
+            self.conveyor.start()
+
+        except (OSError, RuntimeError) as error:
+            self._enter_fault(
+                f"Conveyor startup failure: {error}"
+            )
             return
 
         self.running = True
         self.paused = False
 
-        self.conveyor.start()
-
     def stop(self):
-        """Stop the machine and conveyor."""
+        """Stop production and the virtual conveyor."""
 
         self.running = False
         self.paused = False
 
-        self.conveyor.stop()
+        try:
+            self.conveyor.stop()
+
+        except (OSError, RuntimeError) as error:
+            self._enter_fault(
+                f"Conveyor shutdown failure: {error}"
+            )
 
     def pause(self):
-        """Temporarily suspend machine operations."""
+        """Temporarily suspend production."""
 
         if self.running:
             self.running = False
             self.paused = True
 
-            self.conveyor.stop()
+            try:
+                self.conveyor.stop()
+
+            except (OSError, RuntimeError) as error:
+                self._enter_fault(
+                    f"Conveyor pause failure: {error}"
+                )
 
     def resume(self):
-        """Resume a paused machine."""
+        """Resume previously paused production."""
 
-        if self.paused:
+        if self.paused and not self.faulted:
             self.start()
 
     def get_status(self):
-        """Return the current operational status."""
+        """Return the current operational state."""
+
+        # Faults take priority over other machine states.
+        if self.faulted:
+            return "FAULT"
 
         if self.completed:
             return "COMPLETED"
@@ -109,21 +147,40 @@ class SortingMachine:
         return "STOPPED"
 
     def process_cube(self, color):
-        """Detect, transport and sort a virtual cube."""
+        """Process a virtual cube with hardware fault handling."""
 
-        # Prevent processing when the machine is inactive.
         if not self.running:
             return self.get_status()
 
-        # Verify that the conveyor can transport the cube.
-        if not self.conveyor.transport():
-            return "STOPPED"
+        # Step 1: Attempt conveyor transportation.
+        try:
+            transported = self.conveyor.transport()
 
-        detected_color = self.sensor.detect(color)
+        except (OSError, RuntimeError) as error:
+            self._enter_fault(
+                f"Conveyor failure: {error}"
+            )
+            return "FAULT"
 
+        if not transported:
+            self._enter_fault(
+                "Conveyor transportation failed."
+            )
+            return "FAULT"
+
+        # Step 2: Attempt color detection.
+        try:
+            detected_color = self.sensor.detect(color)
+
+        except (OSError, RuntimeError) as error:
+            self._enter_fault(
+                f"Sensor failure: {error}"
+            )
+            return "FAULT"
+
+        # Step 3: Update production counters.
         if detected_color == "RED":
 
-            # Prevent sorting beyond the red target.
             if (
                 self.batch is not None
                 and self.red_count >= self.batch.red_target
@@ -135,7 +192,6 @@ class SortingMachine:
 
         elif detected_color == "BLUE":
 
-            # Prevent sorting beyond the blue target.
             if (
                 self.batch is not None
                 and self.blue_count >= self.batch.blue_target
@@ -149,24 +205,90 @@ class SortingMachine:
             self.rejected_count += 1
             return "REJECTED"
 
-        # Check whether the production batch is complete.
+        # Step 4: Check production completion.
         self._check_batch_completion()
+
+        if self.faulted:
+            return "FAULT"
 
         return detected_color
 
+    def _enter_fault(self, message):
+        """Record a hardware fault and attempt to stop production."""
+
+        self.running = False
+        self.paused = False
+
+        self.faulted = True
+        self.last_error = message
+        self.fault_count += 1
+
+        # Attempt to stop the conveyor.
+        # Avoid calling self.stop() here to prevent recursion.
+        try:
+            self.conveyor.stop()
+
+        except (OSError, RuntimeError) as error:
+            self.last_error = (
+                f"{message}; conveyor stop failed: {error}"
+            )
+
+        logger.error(
+            "SORTEX hardware fault: %s",
+            self.last_error,
+        )
+
+    def recover(self):
+        """Clear a fault without deleting production data."""
+
+        if not self.faulted:
+            return False
+
+        # Confirm that the virtual conveyor can be stopped.
+        try:
+            self.conveyor.stop()
+
+        except (OSError, RuntimeError) as error:
+            self.last_error = (
+                f"Recovery failed: {error}"
+            )
+
+            logger.error("%s", self.last_error)
+
+            return False
+
+        self.running = False
+        self.paused = False
+        self.faulted = False
+        self.last_error = None
+
+        logger.info("SORTEX machine recovered.")
+
+        # Recovery does not automatically restart production.
+        return True
+
+    def get_fault_info(self):
+        """Return current hardware fault information."""
+
+        return {
+            "faulted": self.faulted,
+            "last_error": self.last_error,
+            "fault_count": self.fault_count,
+        }
+
     def _check_batch_completion(self):
-        """Automatically stop a completed production batch."""
+        """Stop production when all batch targets are reached."""
 
         if self.batch is not None:
             if self.batch.is_complete(
                 self.red_count,
                 self.blue_count,
             ):
-                self.stop()
                 self.completed = True
+                self.stop()
 
     def get_progress(self):
-        """Return the current production progress."""
+        """Return the current batch completion percentage."""
 
         if self.batch is None:
             return 0.0
@@ -177,7 +299,7 @@ class SortingMachine:
         )
 
     def get_statistics(self):
-        """Return the current sorting statistics."""
+        """Return production counters."""
 
         return {
             "red": self.red_count,
@@ -191,11 +313,25 @@ class SortingMachine:
         }
 
     def reset(self):
-        """Restore the machine to its initial state."""
+        """Reset machine configuration and production data."""
 
+        # Do not clear the fault until reset succeeds.
         self.running = False
         self.paused = False
+
+        try:
+            self.conveyor.reset()
+
+        except (OSError, RuntimeError) as error:
+            self._enter_fault(
+                f"Conveyor reset failure: {error}"
+            )
+            return
+
         self.completed = False
+        self.faulted = False
+        self.last_error = None
+        self.fault_count = 0
 
         self.speed = 70
 
@@ -204,5 +340,3 @@ class SortingMachine:
         self.rejected_count = 0
 
         self.batch = None
-
-        self.conveyor.reset()

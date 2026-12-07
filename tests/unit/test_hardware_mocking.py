@@ -185,7 +185,7 @@ def test_mock_conveyor_failure(
     mock_conveyor,
     mock_sensor,
 ):
-    """Simulate unsuccessful conveyor transportation."""
+    """Verify controlled fault after transportation failure."""
 
     machine.start()
 
@@ -193,19 +193,19 @@ def test_mock_conveyor_failure(
 
     result = machine.process_cube("RED")
 
-    assert result == "STOPPED"
+    assert result == "FAULT"
+    assert machine.get_status() == "FAULT"
     assert machine.red_count == 0
     assert machine.blue_count == 0
+    assert machine.conveyor.running is False
 
-    # Sensor must not be accessed after transport failure.
     mock_sensor.detect.assert_not_called()
-
 
 def test_intermittent_conveyor_failure(
     machine,
     mock_conveyor,
 ):
-    """Simulate temporary conveyor transportation failure."""
+    """Verify controlled recovery after temporary failure."""
 
     machine.start()
 
@@ -215,23 +215,23 @@ def test_intermittent_conveyor_failure(
         True,
     ]
 
-    results = [
-        machine.process_cube("RED"),
-        machine.process_cube("BLUE"),
-        machine.process_cube("BLUE"),
-    ]
+    assert machine.process_cube("RED") == "RED"
+    assert machine.process_cube("BLUE") == "FAULT"
 
-    assert results == [
-        "RED",
-        "STOPPED",
-        "BLUE",
-    ]
+    # Production is blocked while faulted.
+    assert machine.process_cube("BLUE") == "FAULT"
+    assert mock_conveyor.call_count == 2
+
+    # Recover and explicitly restart.
+    assert machine.recover() is True
+
+    machine.start()
+
+    assert machine.process_cube("BLUE") == "BLUE"
 
     assert machine.red_count == 1
     assert machine.blue_count == 1
-
     assert mock_conveyor.call_count == 3
-
 
 # ==========================================================
 # HARDWARE EXCEPTION TESTS
@@ -247,7 +247,7 @@ def test_sensor_hardware_exception(
     mock_sensor,
     error_type,
 ):
-    """Verify current sensor exception behavior."""
+    """Verify controlled sensor exception handling."""
 
     machine.start()
 
@@ -255,16 +255,19 @@ def test_sensor_hardware_exception(
         "Simulated sensor failure"
     )
 
-    with pytest.raises(
-        error_type,
-        match="Simulated sensor failure",
-    ):
-        machine.process_cube("RED")
+    result = machine.process_cube("RED")
+
+    assert result == "FAULT"
+    assert machine.get_status() == "FAULT"
 
     assert machine.red_count == 0
     assert machine.blue_count == 0
     assert machine.rejected_count == 0
 
+    assert machine.running is False
+    assert machine.conveyor.running is False
+
+    assert "Simulated sensor failure" in machine.last_error
 
 @pytest.mark.parametrize(
     "error_type",
@@ -276,7 +279,7 @@ def test_conveyor_hardware_exception(
     mock_sensor,
     error_type,
 ):
-    """Verify current conveyor exception behavior."""
+    """Verify controlled conveyor exception handling."""
 
     machine.start()
 
@@ -284,17 +287,20 @@ def test_conveyor_hardware_exception(
         "Simulated conveyor failure"
     )
 
-    with pytest.raises(
-        error_type,
-        match="Simulated conveyor failure",
-    ):
-        machine.process_cube("RED")
+    result = machine.process_cube("RED")
+
+    assert result == "FAULT"
+    assert machine.get_status() == "FAULT"
 
     assert machine.red_count == 0
     assert machine.blue_count == 0
 
-    mock_sensor.detect.assert_not_called()
+    assert machine.running is False
+    assert machine.conveyor.running is False
 
+    assert "Simulated conveyor failure" in machine.last_error
+
+    mock_sensor.detect.assert_not_called()
 
 # ==========================================================
 # HARDWARE INTERACTION TESTS

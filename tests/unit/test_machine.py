@@ -104,13 +104,17 @@ def test_sort_when_machine_stopped(machine):
 
 
 def test_sort_when_conveyor_stopped(machine):
-    """Verify handling of an unavailable conveyor."""
+    """Verify fault when a running conveyor cannot transport."""
+
     machine.start()
     machine.conveyor.stop()
 
-    assert machine.process_cube("RED") == "STOPPED"
-    assert machine.red_count == 0
+    result = machine.process_cube("RED")
 
+    assert result == "FAULT"
+    assert machine.get_status() == "FAULT"
+    assert machine.red_count == 0
+    assert machine.running is False
 
 def test_multiple_cube_sorting(machine):
     """Verify sorting of multiple cube colors."""
